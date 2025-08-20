@@ -5,6 +5,9 @@
 4. contoh gambar untuk testing ada di folder picture
 5. file main pada program ini ada pada folder webs/real_time.py
 
+# Class pada dataset
+Dataset terdiri dari 5 class yaitu Masak, Kurang Masak, Terlalu Masak, Abnormal, Mentah
+
 # Contoh Demo
 
 <img src="contoh-demo.png">

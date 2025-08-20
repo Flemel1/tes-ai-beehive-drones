@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Palm Grading</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Report Palm Grading</h1>
+
+<label for="start-date">Start Date:</label>
+<input type="date" id="start-date">
+<label for="end-date">End Date:</label>
+<input type="date" id="end-date">
+<button id="filter-button">Filter</button>
+
+<table id="report-table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Grading</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>2024-09-11</td>
+            <td>car</td>
+            <td>105</td>
+        </tr>
+        <tr>
+            <td>2024-09-11</td>
+            <td>truck</td>
+            <td>3</td>
+        </tr>
+        
+    </tbody>
+</table>
+
+<script>
+    document.getElementById('filter-button').addEventListener('click', function() {
+        const startDate = new Date(document.getElementById('start-date').value);
+        const endDate = new Date(document.getElementById('end-date').value);
+        const rows = document.querySelectorAll('#report-table tbody tr');
+
+        rows.forEach(row => {
+            const dateCell = row.cells[0].innerText;
+            const rowDate = new Date(dateCell);
+
+            if (rowDate >= startDate && rowDate <= endDate) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

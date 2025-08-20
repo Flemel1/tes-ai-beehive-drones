@@ -1,0 +1,7 @@
+.env
+__pycache__
+/env
+vid.mp4
+README.dataset.txt
+README.roboflow.txt
+data.yaml
